@@ -2,7 +2,7 @@ import * as THREE from "three"
 
 import { siteRectFromGrid, type SiteRect } from "./data/site-layout"
 import { box } from "./geo"
-import { PALETTE, solid } from "./materials"
+import { glassSurface, PALETTE, solid } from "./materials"
 
 interface BuildingOptions {
   x: number
@@ -37,6 +37,9 @@ function building({
   body.castShadow = true
   body.receiveShadow = true
   group.add(body)
+  // Chân tường sẫm màu tạo cảm giác nhà "đứng" trên nền.
+  group.add(box(w + 0.12, 0.45, d + 0.12, solid(PALETTE.plinth), 0, 0.225, 0))
+  addFacade(group, w, d, height)
 
   if (pitched) {
     const shape = new THREE.Shape()
@@ -59,9 +62,65 @@ function building({
     const roof = box(w + 0.5, 0.42, d + 0.5, solid(roofColor), 0, height + 0.1, 0)
     roof.castShadow = true
     group.add(roof)
+    // Tường chắn mái (parapet) quanh mái bằng.
+    const parapet = solid(wallColor)
+    group.add(box(w + 0.5, 0.7, 0.3, parapet, 0, height + 0.55, d / 2 + 0.1))
+    group.add(box(w + 0.5, 0.7, 0.3, parapet, 0, height + 0.55, -d / 2 - 0.1))
+    group.add(box(0.3, 0.7, d + 0.5, parapet, w / 2 + 0.1, height + 0.55, 0))
+    group.add(box(0.3, 0.7, d + 0.5, parapet, -w / 2 - 0.1, height + 0.55, 0))
   }
 
   return group
+}
+
+/**
+ * Cửa sổ và cửa ra vào trên bốn mặt tường. Mỗi tầng cao ~3.2 m,
+ * cửa sổ cách nhau ~3.4 m; ô sát góc được chừa trống.
+ */
+function addFacade(group: THREE.Group, w: number, d: number, height: number) {
+  const glass = glassSurface()
+  const frame = solid(PALETTE.wallShade)
+  const floors = Math.max(1, Math.floor((height - 0.6) / 3.2))
+  const floorHeight = (height - 0.4) / floors
+  const windowHeight = Math.min(1.5, floorHeight * 0.45)
+
+  const faces: Array<{ length: number; offset: number; axis: "x" | "z"; sign: 1 | -1 }> = [
+    { length: w, offset: d / 2, axis: "x", sign: 1 },
+    { length: w, offset: d / 2, axis: "x", sign: -1 },
+    { length: d, offset: w / 2, axis: "z", sign: 1 },
+    { length: d, offset: w / 2, axis: "z", sign: -1 },
+  ]
+
+  faces.forEach(({ length, offset, axis, sign }, faceIndex) => {
+    const count = Math.floor((length - 2) / 3.4)
+    if (count < 1) return
+    const spacing = (length - 2) / count
+    const doorSlot = faceIndex === 0 ? Math.floor(count / 2) : -1
+    for (let floor = 0; floor < floors; floor += 1) {
+      const y = 0.4 + floor * floorHeight + floorHeight * 0.55
+      for (let index = 0; index < count; index += 1) {
+        const along = -length / 2 + 1 + spacing * (index + 0.5)
+        const isDoor = floor === 0 && index === doorSlot
+        const paneWidth = isDoor ? 1.6 : Math.min(1.9, spacing * 0.58)
+        const paneHeight = isDoor ? 2.3 : windowHeight
+        const paneY = isDoor ? 0.4 + paneHeight / 2 : y
+        const depth = 0.12
+        const normal = offset + depth / 2 - 0.02
+        const material = isDoor ? solid(PALETTE.door) : glass
+        if (axis === "x") {
+          group.add(box(paneWidth, paneHeight, depth, material, along, paneY, sign * normal))
+          if (!isDoor) {
+            group.add(box(paneWidth + 0.3, 0.12, depth + 0.1, frame, along, paneY - paneHeight / 2 - 0.06, sign * normal))
+          }
+        } else {
+          group.add(box(depth, paneHeight, paneWidth, material, sign * normal, paneY, along))
+          if (!isDoor) {
+            group.add(box(depth + 0.1, 0.12, paneWidth + 0.3, frame, sign * normal, paneY - paneHeight / 2 - 0.06, along))
+          }
+        }
+      }
+    }
+  })
 }
 
 /** Mái tôn có sống mái chạy theo chiều ngang như trên bản vẽ. */
@@ -94,6 +153,11 @@ function openShed(
   near.castShadow = true
   far.castShadow = true
   group.add(near, far)
+  // Sống mái và xà dọc hai bên giúp mái tôn có khối rõ hơn.
+  const ridgeMaterial = solid(PALETTE.wallShade)
+  group.add(box(w + 0.9, 0.22, 0.6, ridgeMaterial, 0, height + 0.58, 0))
+  group.add(box(w, 0.32, 0.22, postMaterial, 0, height - 0.12, -d / 2 + 0.35))
+  group.add(box(w, 0.32, 0.22, postMaterial, 0, height - 0.12, d / 2 - 0.35))
   return group
 }
 

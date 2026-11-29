@@ -1,16 +1,24 @@
 import * as THREE from "three"
 
+import {
+  asphaltTexture,
+  concreteTexture,
+  disposeTextures,
+  grassTexture,
+  waterTexture,
+} from "./textures"
+
 export const PALETTE = {
   // Mặt sàn
   concrete: 0xc9ccd1,
   concreteLight: 0xd8dbdf,
-  asphalt: 0xa6abb2,
-  asphaltDark: 0x989ea5,
+  asphalt: 0x8f959d,
+  asphaltDark: 0x7d838b,
   paver: 0xdcdee1,
   soil: 0x81775d,
   // Cỏ
-  grass: 0x86b961,
-  grassBackground: 0x9fc27b,
+  grass: 0x8bb365,
+  skyHaze: 0xc9dceb,
   grassDark: 0x74ac52,
   grassLight: 0xa8d184,
   // Vạch kẻ
@@ -49,7 +57,17 @@ export const PALETTE = {
   sign: 0x232830,
   signPost: 0x6a7078,
   cone: 0xef7a2a,
-  water: 0x6fb3d6,
+  water: 0x4f93b5,
+  windowGlass: 0x3d5a73,
+  door: 0x6b5747,
+  plinth: 0xb9bcc1,
+  headlight: 0xfff6d8,
+  taillight: 0xd63a2f,
+  helmet: 0xf2c230,
+  shirt: 0x2f6fb3,
+  skin: 0xd7a27a,
+  palmLeaf: 0x5f9b3c,
+  palmTrunk: 0x9b8466,
 } as const
 
 const solidCache = new Map<number, THREE.MeshStandardMaterial>()
@@ -80,9 +98,121 @@ export function flat(color: number) {
   return material
 }
 
+const surfaceCache = new Map<string, THREE.MeshStandardMaterial>()
+function surface(key: string, factory: () => THREE.MeshStandardMaterial) {
+  let material = surfaceCache.get(key)
+  if (!material) {
+    material = factory()
+    surfaceCache.set(key, material)
+  }
+  return material
+}
+
+/** Mặt nhựa đường có hạt đá. UV tính theo mét (ShapeGeometry dùng toạ độ thật). */
+export function asphaltSurface() {
+  return surface(
+    "asphalt",
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: PALETTE.asphalt,
+        map: asphaltTexture(),
+        roughness: 0.94,
+        metalness: 0,
+      })
+  )
+}
+
+/** Bê tông sân sát hạch, chia tấm có khe co giãn. */
+export function concreteSurface() {
+  return surface(
+    "concrete",
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: PALETTE.concreteLight,
+        map: concreteTexture(),
+        roughness: 0.9,
+        metalness: 0,
+      })
+  )
+}
+
+/** Thảm cỏ có mảng đậm nhạt. */
+export function grassSurface() {
+  return surface(
+    "grass",
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: PALETTE.grass,
+        map: grassTexture(),
+        roughness: 1,
+        metalness: 0,
+      })
+  )
+}
+
+/** Mặt nước bóng, phản chiếu bầu trời; texture được trượt offset theo thời gian. */
+export function waterSurface() {
+  return surface(
+    "water",
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: PALETTE.water,
+        map: waterTexture(),
+        roughness: 0.12,
+        metalness: 0.25,
+        envMapIntensity: 1.3,
+      })
+  )
+}
+
+/** Kính cửa sổ: tối, bóng, bắt sáng môi trường. */
+export function glassSurface() {
+  return surface(
+    "glass",
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: PALETTE.windowGlass,
+        roughness: 0.08,
+        metalness: 0.6,
+        envMapIntensity: 1.4,
+      })
+  )
+}
+
+/** Sơn xe: hơi bóng, có phản chiếu. */
+export function paint(color: number) {
+  return surface(
+    `paint-${color}`,
+    () =>
+      new THREE.MeshStandardMaterial({
+        color,
+        roughness: 0.32,
+        metalness: 0.35,
+        envMapIntensity: 1.1,
+      })
+  )
+}
+
+/** Vật liệu tự phát sáng nhẹ (đèn xe). */
+export function glow(color: number) {
+  return surface(
+    `glow-${color}`,
+    () =>
+      new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.6,
+        roughness: 0.4,
+      })
+  )
+}
+
 export function disposeMaterials() {
   solidCache.forEach((material) => material.dispose())
   flatCache.forEach((material) => material.dispose())
+  surfaceCache.forEach((material) => material.dispose())
   solidCache.clear()
   flatCache.clear()
+  surfaceCache.clear()
+  disposeTextures()
 }

@@ -10,10 +10,18 @@ import {
   sitePointFromGrid,
   type SitePoint,
 } from "./data/site-layout"
-import { box, groundPlane, mark } from "./geo"
+import { box, mark } from "./geo"
 import { createPolygonMesh, createSegmentedCurb } from "./geometry/polygon"
 import type { SanTapGroupKey, SanTapGroups } from "./groups"
-import { PALETTE, flat, solid } from "./materials"
+import {
+  asphaltSurface,
+  concreteSurface,
+  flat,
+  grassSurface,
+  PALETTE,
+  solid,
+  waterSurface,
+} from "./materials"
 import { ring } from "./road"
 import { makeTextTexture } from "./text"
 
@@ -25,9 +33,9 @@ const YELLOW = flat(PALETTE.yellow)
 const CURB_BLACK = solid(PALETTE.curbBlack)
 const CURB_WHITE = solid(PALETTE.curbWhite)
 const PERIMETER_RED = solid(PALETTE.carRed)
-const ASPHALT = solid(PALETTE.asphalt)
-const CONCRETE_LIGHT = solid(PALETTE.concreteLight)
-const GRASS = solid(PALETTE.grass)
+const ASPHALT = asphaltSurface()
+const CONCRETE_LIGHT = concreteSurface()
+const GRASS = grassSurface()
 const YARD_BASE = ASPHALT
 
 function createGroups() {
@@ -221,7 +229,16 @@ export function buildSiteGroups() {
   const groups = createGroups()
 
   // Bối cảnh ngoài hàng rào và nền đất trong ranh khuôn viên.
-  const surroundings = groundPlane(10000, 10000, GRASS, 0, -0.03, -4)
+  // Mặt cỏ rộng bao quanh; UV nhân theo kích thước để texture lặp theo mét như các mặt khác.
+  const surroundingsSize = 4000
+  const surroundingsGeometry = new THREE.PlaneGeometry(surroundingsSize, surroundingsSize)
+  const uv = surroundingsGeometry.getAttribute("uv")
+  for (let index = 0; index < uv.count; index += 1) {
+    uv.setXY(index, uv.getX(index) * surroundingsSize, uv.getY(index) * surroundingsSize)
+  }
+  const surroundings = new THREE.Mesh(surroundingsGeometry, GRASS)
+  surroundings.rotation.x = -Math.PI / 2
+  surroundings.position.set(0, -0.03, -4)
   surroundings.receiveShadow = true
   groups.surroundings.add(surroundings)
   groups.site.add(createPolygonMesh(SITE_BOUNDARY.points, YARD_BASE, 0))
@@ -264,7 +281,7 @@ export function buildSiteGroups() {
   groups.trainingMarkings.add(lineZ(-5, 88, 93, 0.026, 0.2))
   groups.trainingMarkings.add(lineZ(5, 88, 93, 0.026, 0.2))
 
-  groups.water.add(createPolygonMesh(WATER_OUTLINE.points, solid(PALETTE.water), -0.01))
+  groups.water.add(createPolygonMesh(WATER_OUTLINE.points, waterSurface(), -0.01))
   groups.water.add(box(300, 0.8, 1.4, solid(PALETTE.wallShade), 0, 0.38, -104))
 
 

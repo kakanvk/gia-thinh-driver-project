@@ -3,20 +3,37 @@ import * as THREE from "three"
 import { buildBuildings } from "./buildings"
 import type { SanTapGroups } from "./groups"
 import { sanTapLabels, type SanTapLabel } from "./labels"
-import { disposeMaterials, PALETTE } from "./materials"
+import { disposeMaterials, PALETTE, waterSurface } from "./materials"
 import { mergeStaticGroup } from "./merge"
 import { buildTrainingProps, buildVehicles, buildVegetation } from "./props"
 import { buildSiteGroups } from "./site"
+import { skyEnvironmentTexture } from "./textures"
+import { createTraffic } from "./traffic"
+import { SAN_TAP_HOME } from "./view"
+
+export interface SanTapSceneOptions {
+  /** Độ phân giải shadow map; 0 = tắt đổ bóng (thiết bị yếu). */
+  shadowMapSize?: number
+  /** Xe chạy có đổ bóng (cần cập nhật shadow map mỗi khung hình). */
+  dynamicShadows?: boolean
+}
 
 export interface SanTapScene {
   scene: THREE.Scene
   camera: THREE.OrthographicCamera
   target: THREE.Vector3
+  /** Vị trí camera mặc định (góc nhìn chéo 3D). */
+  home: THREE.Vector3
   labels: SanTapLabel[]
   groups: SanTapGroups
   viewHeight: number
+  /** Cập nhật chuyển động (xe chạy, nước) theo thời gian, đơn vị giây. */
+  update: (delta: number) => void
+  /** Gắn môi trường phản chiếu (cần renderer để tạo PMREM). */
+  attachEnvironment: (renderer: THREE.WebGLRenderer) => void
   dispose: () => void
 }
+
 
 function merged(source: THREE.Group, options: { cast?: boolean; receive?: boolean } = {}) {
   const result = mergeStaticGroup(source, options)
@@ -24,26 +41,39 @@ function merged(source: THREE.Group, options: { cast?: boolean; receive?: boolea
   return result
 }
 
-export function createSanTapScene(): SanTapScene {
+export function createSanTapScene(options: SanTapSceneOptions = {}): SanTapScene {
+  const { shadowMapSize = 2048, dynamicShadows = true } = options
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(PALETTE.grassBackground)
+  const haze = new THREE.Color(PALETTE.skyHaze)
+  scene.background = haze
+  // Sương mờ nhẹ ở phía xa giúp cảnh có chiều sâu khi nghiêng camera.
+  scene.fog = new THREE.Fog(haze, 1050, 1500)
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x91a67d, 1.35))
-  scene.add(new THREE.AmbientLight(0xffffff, 0.18))
+  // Ánh sáng trời: xanh nhạt phía trên, phản xạ cỏ phía dưới.
+  scene.add(new THREE.HemisphereLight(0xdcecff, 0x7d9a63, 0.75))
 
-  const sun = new THREE.DirectionalLight(0xffffff, 1.45)
-  sun.position.set(-85, 190, 95)
-  sun.castShadow = true
-  sun.shadow.mapSize.set(2048, 2048)
-  sun.shadow.camera.near = 20
-  sun.shadow.camera.far = 520
-  sun.shadow.camera.left = -145
-  sun.shadow.camera.right = 145
-  sun.shadow.camera.top = 145
-  sun.shadow.camera.bottom = -145
-  sun.shadow.bias = -0.00045
-  sun.shadow.radius = 2
+  // Nắng chiều ấm, góc thấp hơn để bóng đổ dài và rõ khối.
+  const sun = new THREE.DirectionalLight(0xfff1dc, 3.2)
+  sun.position.set(-120, 150, 70)
+  sun.castShadow = shadowMapSize > 0
+  if (shadowMapSize > 0) {
+    sun.shadow.mapSize.set(shadowMapSize, shadowMapSize)
+    sun.shadow.camera.near = 20
+    sun.shadow.camera.far = 560
+    sun.shadow.camera.left = -215
+    sun.shadow.camera.right = 215
+    sun.shadow.camera.top = 175
+    sun.shadow.camera.bottom = -175
+    sun.shadow.bias = -0.0004
+    sun.shadow.normalBias = 0.04
+    sun.shadow.radius = 3
+  }
   scene.add(sun, sun.target)
+
+  // Đèn phụ ngược hướng nắng làm sáng phần tường khuất bóng.
+  const fill = new THREE.DirectionalLight(0xc8dcff, 0.45)
+  fill.position.set(120, 90, -80)
+  scene.add(fill)
 
   const raw = buildSiteGroups()
   raw.buildings.add(buildBuildings())
@@ -64,14 +94,35 @@ export function createSanTapScene(): SanTapScene {
     water: merged(raw.water, { cast: false, receive: true }),
   }
 
+  // Xe chạy không gộp mesh; gắn vào layer "vehicles" để bật/tắt cùng xe đỗ.
+  const traffic = createTraffic({ castShadow: dynamicShadows })
+  groups.vehicles.add(traffic.group)
+
   Object.values(groups).forEach((group) => scene.add(group))
 
-  const viewHeight = 232
-  const camera = new THREE.OrthographicCamera(-116, 116, 116, -116, 1, 700)
-  camera.position.set(0, 320, 42)
+  const viewHeight = 215
+  const camera = new THREE.OrthographicCamera(-108, 108, 108, -108, 1, 3200)
+  camera.position.set(...SAN_TAP_HOME)
   camera.lookAt(0, 0, 0)
   camera.zoom = 1
   camera.updateProjectionMatrix()
+
+  const water = waterSurface()
+  function update(delta: number) {
+    traffic.update(delta)
+    if (water.map) water.map.offset.x = (water.map.offset.x + delta * 0.004) % 1
+  }
+
+  let environment: THREE.Texture | null = null
+  function attachEnvironment(renderer: THREE.WebGLRenderer) {
+    const pmrem = new THREE.PMREMGenerator(renderer)
+    const sky = skyEnvironmentTexture()
+    environment = pmrem.fromEquirectangular(sky).texture
+    sky.dispose()
+    pmrem.dispose()
+    scene.environment = environment
+    scene.environmentIntensity = 0.3
+  }
 
   function dispose() {
     scene.traverse((object) => {
@@ -82,6 +133,7 @@ export function createSanTapScene(): SanTapScene {
       if (geometry) geometry.dispose()
     })
     disposeMaterials()
+    environment?.dispose()
     scene.clear()
   }
 
@@ -89,9 +141,12 @@ export function createSanTapScene(): SanTapScene {
     scene,
     camera,
     target: new THREE.Vector3(0, 0, 0),
+    home: new THREE.Vector3(...SAN_TAP_HOME),
     labels: sanTapLabels,
     groups,
     viewHeight,
+    update,
+    attachEnvironment,
     dispose,
   }
 }
