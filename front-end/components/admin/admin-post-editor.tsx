@@ -2,71 +2,32 @@
 
 import * as React from "react"
 import type { Value } from "platejs"
-import {
-  AlignCenterIcon,
-  AlignJustifyIcon,
-  AlignLeftIcon,
-  AlignRightIcon,
-  ImageIcon,
-} from "lucide-react"
-import {
-  BlockquotePlugin,
-  BoldPlugin,
-  H1Plugin,
-  H2Plugin,
-  H3Plugin,
-  ItalicPlugin,
-  UnderlinePlugin,
-} from "@platejs/basic-nodes/react"
-import { TextAlignPlugin } from "@platejs/basic-styles/react"
+import { ImageIcon } from "lucide-react"
 import { CaptionPlugin } from "@platejs/caption/react"
 import { ImagePlugin } from "@platejs/media/react"
-import {
-  Plate,
-  useEditorPlugin,
-  useEditorRef,
-  usePlateEditor,
-} from "platejs/react"
 import { KEYS } from "platejs"
+import { Plate, useEditorRef, usePlateEditor } from "platejs/react"
 
 import { MediaPicker } from "@/components/admin/media/media-picker"
+import {
+  EditorFixedToolbar,
+  EditorFloatingToolbar,
+} from "@/components/editor/editor-toolbar"
+import { AlignKit } from "@/components/editor/plugins/align-kit"
+import { AutoformatKit } from "@/components/editor/plugins/autoformat-kit"
+import { BasicNodesKit } from "@/components/editor/plugins/basic-nodes-kit"
+import { FontKit } from "@/components/editor/plugins/font-kit"
+import { LineHeightKit } from "@/components/editor/plugins/line-height-kit"
+import { LinkKit } from "@/components/editor/plugins/link-kit"
+import { ListKit } from "@/components/editor/plugins/list-kit"
+import { TableKit } from "@/components/editor/plugins/table-kit"
 import { PostImageElement } from "@/components/post-image-element"
-import { BlockquoteElement } from "@/components/ui/blockquote-node"
 import { Editor, EditorContainer } from "@/components/ui/editor"
-import { FixedToolbar } from "@/components/ui/fixed-toolbar"
-import { H1Element, H2Element, H3Element } from "@/components/ui/heading-node"
-import { MarkToolbarButton } from "@/components/ui/mark-toolbar-button"
-import { Separator } from "@/components/ui/separator"
 import { ToolbarButton } from "@/components/ui/toolbar"
 import type { MediaItem } from "@/lib/admin/types"
 import { cn } from "@/lib/utils"
 
 const EMPTY_VALUE: Value = [{ type: "p", children: [{ text: "" }] }]
-
-const alignItems = [
-  { icon: AlignLeftIcon, value: "left", title: "Căn trái" },
-  { icon: AlignCenterIcon, value: "center", title: "Căn giữa" },
-  { icon: AlignRightIcon, value: "right", title: "Căn phải" },
-  { icon: AlignJustifyIcon, value: "justify", title: "Căn đều" },
-] as const
-
-function AlignButtons() {
-  const { tf } = useEditorPlugin(TextAlignPlugin)
-
-  return (
-    <>
-      {alignItems.map(({ icon: Icon, value, title }) => (
-        <ToolbarButton
-          key={value}
-          title={title}
-          onClick={() => tf.textAlign.setNodes(value)}
-        >
-          <Icon />
-        </ToolbarButton>
-      ))}
-    </>
-  )
-}
 
 // Ảnh trong nội dung chỉ lấy từ kho media (backend từ chối data: URL và
 // kiểm mediaId tồn tại khi lưu bài)
@@ -93,8 +54,8 @@ function ImageInsertButton() {
   return (
     <>
       <ToolbarButton
-        title="Chèn ảnh"
         aria-label="Chèn ảnh"
+        tooltip="Chèn ảnh"
         onClick={() => setOpen(true)}
       >
         <ImageIcon />
@@ -125,16 +86,18 @@ export function AdminPostEditor({
   const emitted = React.useRef<Value>(value)
   const editor = usePlateEditor({
     plugins: [
-      BoldPlugin,
-      ItalicPlugin,
-      UnderlinePlugin,
-      H1Plugin.withComponent(H1Element),
-      H2Plugin.withComponent(H2Element),
-      H3Plugin.withComponent(H3Element),
-      BlockquotePlugin.withComponent(BlockquoteElement),
-      TextAlignPlugin,
+      ...BasicNodesKit,
+      ...AlignKit,
+      ...ListKit,
+      ...FontKit,
+      ...LineHeightKit,
+      ...LinkKit,
+      ...TableKit,
+      ...AutoformatKit,
       ImagePlugin.withComponent(PostImageElement),
-      CaptionPlugin,
+      CaptionPlugin.configure({
+        options: { query: { allow: [KEYS.img] } },
+      }),
     ],
     value: value.length > 0 ? value : EMPTY_VALUE,
   })
@@ -160,45 +123,7 @@ export function AdminPostEditor({
           onChange(next)
         }}
       >
-        <FixedToolbar className="justify-start rounded-none">
-          <ToolbarButton
-            title="Tiêu đề lớn"
-            onClick={() => editor.tf.h1.toggle()}
-          >
-            H1
-          </ToolbarButton>
-          <ToolbarButton
-            title="Tiêu đề vừa"
-            onClick={() => editor.tf.h2.toggle()}
-          >
-            H2
-          </ToolbarButton>
-          <ToolbarButton
-            title="Tiêu đề nhỏ"
-            onClick={() => editor.tf.h3.toggle()}
-          >
-            H3
-          </ToolbarButton>
-          <ToolbarButton
-            title="Trích dẫn"
-            onClick={() => editor.tf.blockquote.toggle()}
-          >
-            Quote
-          </ToolbarButton>
-          <MarkToolbarButton nodeType="bold" title="Đậm">
-            B
-          </MarkToolbarButton>
-          <MarkToolbarButton nodeType="italic" title="Nghiêng">
-            I
-          </MarkToolbarButton>
-          <MarkToolbarButton nodeType="underline" title="Gạch chân">
-            U
-          </MarkToolbarButton>
-          <Separator orientation="vertical" className="mx-1 h-6" />
-          <AlignButtons />
-          <Separator orientation="vertical" className="mx-1 h-6" />
-          <ImageInsertButton />
-        </FixedToolbar>
+        <EditorFixedToolbar imageButton={<ImageInsertButton />} />
         <EditorContainer className="max-h-140 min-h-80">
           <Editor
             variant="none"
@@ -208,6 +133,7 @@ export function AdminPostEditor({
             className="min-h-80 px-4 py-3 text-[13px] leading-6"
           />
         </EditorContainer>
+        <EditorFloatingToolbar />
       </Plate>
     </div>
   )

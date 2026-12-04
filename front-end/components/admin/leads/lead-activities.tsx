@@ -11,7 +11,7 @@ import { toast } from "sonner"
 import { SectionHeading } from "@/components/admin/admin-ui"
 import { FormField } from "@/components/admin/form-field"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { DateTimePicker } from "@/components/ui/date-time-picker"
 import {
   Select,
   SelectContent,
@@ -235,10 +235,9 @@ function ActivityForm({ leadId }: { leadId: string }) {
           label="Hẹn gọi lại"
           error={errors.nextFollowUpAt}
         >
-          <Input
-            type="datetime-local"
+          <DateTimePicker
             value={followUp}
-            onChange={(event) => setFollowUp(event.target.value)}
+            onChange={(value) => setFollowUp(value)}
           />
         </FormField>
       </div>

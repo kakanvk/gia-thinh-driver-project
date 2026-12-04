@@ -20,7 +20,7 @@ export const DEFAULT_CONTACT_TIMES = [
 export const DEFAULT_REGISTER_NOTES = [
   "Học phí công khai giá gốc — nên đến trực tiếp văn phòng Gia Thịnh để đăng ký.",
   "Đã có GPLX trước đây phải trình báo cho nhân viên tư vấn khi đăng ký.",
-  "Đăng ký xong nhớ lấy biên lai và liên hệ Gia Thịnh để vào nhóm Zalo nhận lịch ôn, thi.",
+  "Đăng ký xong liên hệ Gia Thịnh để lấy biên lai.",
   "Có hỗ trợ ôn kèm luật 1:1 (phí riêng) nếu có nhu cầu.",
 ]
 

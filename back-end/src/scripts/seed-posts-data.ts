@@ -87,7 +87,7 @@ export const seedPosts: SeedPost[] = [
       'Lớp B số tự động khai giảng ngày 21/09/2026, sắp đủ lớp (còn 08 chỗ) — học viên có nhu cầu nên giữ chỗ sớm.',
       'Lớp B số sàn khai giảng ngày 05/10/2026, còn 15 chỗ, phù hợp với người muốn chủ động lịch học theo tuần.',
       'Học viên có thể giữ chỗ trước và hoàn thiện giấy tờ sau. Hồ sơ gồm CCCD photo, ảnh thẻ và giấy khám sức khỏe (có thể khám tại sân thi với phí 280.000đ).',
-      'Đăng ký tại 1 trong 5 văn phòng Gia Thịnh hoặc gọi 0779 666 664 để được thêm vào nhóm Zalo nhận thông báo lịch ôn và thi.',
+      'Đăng ký tại 1 trong 4 văn phòng Gia Thịnh hoặc gọi 0779 666 664 để được thêm vào nhóm Zalo nhận thông báo lịch ôn và thi.',
     ],
   },
   {

@@ -33,16 +33,20 @@ describe('seed gói học, giá, nội dung', () => {
 
     expect(tanNgai.map((course) => course.code)).toEqual(['A1', 'A', 'B', 'C1']);
     expect(at(tanNgai, 'A')).toMatchObject({ price: 1_750_000 });
-    expect(at(tanNgai, 'A').fees.map((fee) => fee.label)).toEqual(['Xe cảm biến A', 'Thi thử máy tính']);
+    expect(at(tanNgai, 'A').fees.map((fee) => fee.label)).toEqual([
+      'Xe cảm biến A tay ga',
+      'Xe cảm biến A tay côn',
+      'Thi thử máy tính',
+    ]);
     expect(at(tanNgai, 'A').discounts.map((d) => d.label)).toEqual([
-      'Có bằng ô tô: miễn lý thuyết',
+      'Có bằng ô tô được miễn lý thuyết và giảm thêm',
       'HSSV học hạng A (mang thẻ khi đăng ký)',
     ]);
 
     expect(at(vungLiem, 'A1')).toMatchObject({ price: 790_000 });
     expect(at(vungLiem, 'A')).toMatchObject({ price: 1_595_000 });
     expect(at(vungLiem, 'A').fees.map((fee) => fee.label)).toEqual(['Cảm biến A tay ga Vespa', 'Cảm biến A tay côn']);
-    expect(at(vungLiem, 'A').discounts.map((d) => d.label)).toEqual(['Có bằng ô tô: miễn lý thuyết']);
+    expect(at(vungLiem, 'A').discounts.map((d) => d.label)).toEqual(['Có bằng ô tô được miễn lý thuyết và giảm thêm']);
     expect(at(vungLiem, 'A1').fees.map((fee) => fee.label)).toEqual(['Xe cảm biến A1']);
     expect(at(vungLiem, 'B')).toMatchObject({ price: 16_500_000 });
   });

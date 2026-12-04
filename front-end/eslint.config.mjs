@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Bản kit tham chiếu (đã port sang components/), không lint/build.
+    "components/plate-editor-kit/**",
   ]),
 ]);
 
