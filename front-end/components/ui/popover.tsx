@@ -12,6 +12,17 @@ function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
 }
 
+// Anchor tuỳ ý cho popup (Base UI: trigger mặc định là mốc neo).
+function PopoverAnchor({ ...props }: PopoverPrimitive.Trigger.Props) {
+  return (
+    <PopoverPrimitive.Trigger
+      data-slot="popover-anchor"
+      nativeButton={false}
+      {...props}
+    />
+  )
+}
+
 function PopoverContent({
   className,
   align = "center",
@@ -81,6 +92,7 @@ function PopoverDescription({
 
 export {
   Popover,
+  PopoverAnchor,
   PopoverContent,
   PopoverDescription,
   PopoverHeader,

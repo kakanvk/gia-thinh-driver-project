@@ -173,6 +173,8 @@ function UploadPanel({
   const [uploading, setUploading] = useState(false)
   const [progress, setProgress] = useState<number | null>(null)
   const [dragging, setDragging] = useState(false)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const previewUrlRef = useRef<string | null>(null)
   const controllerRef = useRef<AbortController | null>(null)
   const onBusyChangeRef = useRef(onBusyChange)
 
@@ -185,15 +187,31 @@ function UploadPanel({
     () => () => {
       controllerRef.current?.abort()
       onBusyChangeRef.current(false)
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
     },
     []
   )
+
+  // jsdom không hỗ trợ createObjectURL → không xem trước được
+  function makePreviewUrl(next: File) {
+    if (
+      typeof URL === "undefined" ||
+      typeof URL.createObjectURL !== "function"
+    ) {
+      return null
+    }
+    return URL.createObjectURL(next)
+  }
 
   function pick(next: File | undefined) {
     if (!next) return
     setFile(next)
     setError(validateMediaFile(next, kind))
     setProgress(null)
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+    const nextPreview = makePreviewUrl(next)
+    previewUrlRef.current = nextPreview
+    setPreviewUrl(nextPreview)
   }
 
   async function submit() {
@@ -245,50 +263,83 @@ function UploadPanel({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
-        <div
-          onDragOver={(event) => {
-            event.preventDefault()
-            if (!uploading) setDragging(true)
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(event) => {
-            event.preventDefault()
-            setDragging(false)
-            if (!uploading) pick(event.dataTransfer.files[0])
-          }}
-          className={cn(
-            "flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-border px-4 py-10 text-center",
-            dragging && "border-primary bg-primary/5"
-          )}
-        >
-          <Upload aria-hidden="true" className="size-8 text-muted-foreground" />
-          <p className="text-muted-foreground">Kéo thả file vào đây hoặc</p>
-          <label
-            htmlFor={inputId}
+        {file && !error ? (
+          <div className="relative overflow-hidden rounded-xl border border-border bg-muted/40">
+            {previewUrl && file.type.startsWith("image/") ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={previewUrl}
+                alt={file.name}
+                className="max-h-80 w-full object-contain"
+              />
+            ) : previewUrl && file.type.startsWith("video/") ? (
+              <video
+                src={previewUrl}
+                controls
+                className="max-h-80 w-full bg-black"
+              />
+            ) : (
+              <div className="flex items-center justify-center py-10 text-muted-foreground">
+                <Upload aria-hidden="true" className="size-8" />
+              </div>
+            )}
+            <label
+              htmlFor={inputId}
+              className={cn(
+                "absolute top-2 right-2 inline-flex h-8 cursor-pointer items-center rounded-lg border border-border bg-background/95 px-3 text-sm font-medium backdrop-blur hover:bg-muted",
+                uploading && "pointer-events-none opacity-50"
+              )}
+            >
+              Chọn tệp khác
+            </label>
+          </div>
+        ) : (
+          <div
+            onDragOver={(event) => {
+              event.preventDefault()
+              if (!uploading) setDragging(true)
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(event) => {
+              event.preventDefault()
+              setDragging(false)
+              if (!uploading) pick(event.dataTransfer.files[0])
+            }}
             className={cn(
-              "inline-flex h-8 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium hover:bg-muted",
-              uploading && "pointer-events-none opacity-50"
+              "flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-border px-4 py-10 text-center",
+              dragging && "border-primary bg-primary/5"
             )}
           >
-            Chọn file
-          </label>
-          <input
-            id={inputId}
-            type="file"
-            accept={acceptOf(kind)}
-            disabled={uploading}
-            className="sr-only"
-            onChange={(event) => {
-              pick(event.target.files?.[0])
-              event.target.value = ""
-            }}
-          />
-          <p className="text-xs text-muted-foreground">
-            {kind !== "video" ? "Ảnh JPG, PNG, WebP tối đa 5 MB" : null}
-            {kind === "all" ? " · " : null}
-            {kind !== "image" ? "Video MP4, WebM tối đa 500 MB" : null}
-          </p>
-        </div>
+            <Upload aria-hidden="true" className="size-8 text-muted-foreground" />
+            <p className="text-muted-foreground">Kéo thả file vào đây hoặc</p>
+            <label
+              htmlFor={inputId}
+              className={cn(
+                "inline-flex h-8 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium hover:bg-muted",
+                uploading && "pointer-events-none opacity-50"
+              )}
+            >
+              Chọn file
+            </label>
+            <p className="text-xs text-muted-foreground">
+              {kind !== "video" ? "Ảnh JPG, PNG, WebP tối đa 5 MB" : null}
+              {kind === "all" ? " · " : null}
+              {kind !== "image" ? "Video MP4, WebM tối đa 500 MB" : null}
+            </p>
+          </div>
+        )}
+
+        <input
+          id={inputId}
+          type="file"
+          accept={acceptOf(kind)}
+          disabled={uploading}
+          className="sr-only"
+          onChange={(event) => {
+            pick(event.target.files?.[0])
+            event.target.value = ""
+          }}
+        />
 
         {file ? (
           <p className="truncate text-[13px]">

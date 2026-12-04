@@ -6,6 +6,7 @@ import { toast } from "sonner"
 
 import { EntitySheet } from "@/components/admin/entity-sheet"
 import { FormField } from "@/components/admin/form-field"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -302,10 +303,9 @@ export function ExamFormSheet({
         </>
       )}
       <FormField id="exam-date" label="Ngày thi" required error={errors.date}>
-        <Input
-          type="date"
+        <DatePicker
           value={values.date}
-          onChange={(event) => update("date", event.target.value)}
+          onChange={(value) => update("date", value)}
         />
       </FormField>
       <FormField id="exam-location" label="Địa điểm" error={errors.location}>

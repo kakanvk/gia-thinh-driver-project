@@ -1,0 +1,38 @@
+/* ------------------------------------------------------------------
+ * Plate Editor Kit — CSS token cần thiết
+ * Merge đoạn dưới vào file CSS toàn cục của project đích
+ * (nơi đang có `@import "tailwindcss";`).
+ * ------------------------------------------------------------------ */
+
+@import "tailwindcss";
+
+@theme inline {
+  /* Bắt buộc: highlight-node + heading-node (nav-target) dùng --color-highlight */
+  --color-highlight: var(--highlight);
+
+  /* Tuỳ chọn: editor có tham chiếu bg-brand / ring-brand / caret-brand / border-brand.
+     Project gốc (365Trade.admin) KHÔNG định nghĩa token này nên các class đó là no-op.
+     Đặt giá trị nếu muốn chúng có màu. */
+  --color-brand: var(--brand);
+}
+
+:root {
+  /* Giá trị đúng theo 365Trade.admin/src/App.css */
+  --highlight: oklch(0.852 0.199 91.936);
+
+  /* Tuỳ chọn — màu brand mẫu, đổi theo thiết kế của bạn */
+  --brand: oklch(0.62 0.19 259);
+}
+
+.dark {
+  --highlight: oklch(0.852 0.199 91.936);
+
+  /* Tuỳ chọn */
+  --brand: oklch(0.62 0.19 259);
+}
+
+/* Ghi chú:
+ * - `font-heading` (dùng trong heading-node) cũng không được định nghĩa ở project gốc.
+ *   Nếu muốn heading dùng font riêng, thêm vào @theme:
+ *     @theme { --font-heading: "Your Heading Font", sans-serif; }
+ */

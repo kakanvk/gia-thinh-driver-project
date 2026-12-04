@@ -39,6 +39,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Input } from "@/components/ui/input"
 import { canAccess } from "@/lib/auth/routes"
 import { initials, ROLE_LABELS } from "@/lib/auth/user"
 import { cn } from "@/lib/utils"
@@ -224,10 +225,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
               />
-              <input
+              <Input
                 type="search"
                 placeholder="Tìm học viên, hồ sơ, bài viết..."
-                className="h-9 w-full rounded-md border border-border bg-muted/50 pr-4 pl-10 text-[13px] transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+                className="h-9 bg-muted/50 pr-4 pl-10 text-[13px]"
               />
             </label>
 

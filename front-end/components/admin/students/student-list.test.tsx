@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { StudentList } from "@/components/admin/students/student-list"
 import { makeQueryClient } from "@/components/providers/query-provider"
-import { todayVn } from "@/lib/admin/datetime"
+import { formatDate, todayVn } from "@/lib/admin/datetime"
 import type { Student, TrainingClass } from "@/lib/admin/types"
 import { setAccessToken } from "@/lib/api/session"
 import { jsonResponse, mockFetch } from "@/test/fetch-mock"
@@ -304,7 +304,7 @@ describe("StudentList", () => {
       within(dialog).getByText("Sổ học phí được tạo tự động.")
     ).toBeInTheDocument()
     expect(within(dialog).getByLabelText("Ngày nhập học")).toHaveValue(
-      todayVn()
+      formatDate(todayVn())
     )
 
     await fillRequired(dialog)

@@ -6,6 +6,7 @@ import { toast } from "sonner"
 
 import { EntitySheet } from "@/components/admin/entity-sheet"
 import { FormField } from "@/components/admin/form-field"
+import { DateTimePicker } from "@/components/ui/date-time-picker"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -376,10 +377,9 @@ export function LeadFormSheet({
         label="Hẹn gọi lại"
         error={errors.nextFollowUpAt}
       >
-        <Input
-          type="datetime-local"
+        <DateTimePicker
           value={values.nextFollowUpAt}
-          onChange={(event) => update("nextFollowUpAt", event.target.value)}
+          onChange={(value) => update("nextFollowUpAt", value)}
         />
       </FormField>
       <FormField id="lead-note" label="Ghi chú" error={errors.note}>
