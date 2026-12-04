@@ -3,13 +3,13 @@ import { TimelineGallery } from "@/components/timeline-gallery"
 
 const milestones = [
   {
-    year: "2012",
-    title: "Khởi đầu từ lớp A1 nhỏ",
-    text: "Một phòng tư vấn, một sân sa hình mượn giờ. Chỉ nhận ít học viên mỗi khóa để kèm kỹ từng người.",
+    year: "2016",
+    title: "Khởi đầu từ sân tập lái ô tô",
+    text: "Sân tập còn nhỏ, số lượng giáo viên và học viên còn hạn chế.",
     images: [
       {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/11/49008eef-a3c6-4313-94da-fa82deba5cb7.webp",
-        alt: "Lớp lý thuyết đông học viên tại trung tâm Gia Thịnh",
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/11/53b9f8eb-1ae3-47e4-9a4a-3f99d22acf4e.webp",
+        alt: "Sân sa hình của trung tâm Gia Thịnh",
       },
       {
         src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/11/1bb09666-fe02-4eb8-86ab-e16782476bd0.webp",
@@ -18,14 +18,25 @@ const milestones = [
     ],
   },
   {
-    year: "2016",
-    title: "Sân tập chuẩn sát hạch",
-    text: "Có sân tập riêng đúng chuẩn sân thi, bài sa hình B1/B2 được chia nhỏ để học viên yếu cũng theo kịp.",
+    year: "2024",
+    title: "Đội ngũ lớn mạnh, xe đời mới",
+    text: "Đội ngũ giáo viên ngày càng đông và chất lượng, số lượng học viên tăng lên, xe tập lái đời mới hơn.",
     images: [
       {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/11/53b9f8eb-1ae3-47e4-9a4a-3f99d22acf4e.webp",
-        alt: "Sân sa hình chuẩn sát hạch của trung tâm Gia Thịnh",
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/11/49008eef-a3c6-4313-94da-fa82deba5cb7.webp",
+        alt: "Lớp lý thuyết đông học viên tại trung tâm Gia Thịnh",
       },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/11/ea3c3599-dde8-42ba-b7e4-ceb8e1d2e087.webp",
+        alt: "Dàn xe tập lái đời mới của trung tâm Gia Thịnh",
+      },
+    ],
+  },
+  {
+    year: "2025",
+    title: "Sân thi sát hạch 2 bánh đầu tiên",
+    text: "Mở sân thi sát hạch 2 bánh hạng A1, A đầu tiên tại TP. Vĩnh Long, đáp ứng nhu cầu lớn và cấp thiết của người dân.",
+    images: [
       {
         src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/11/2afa78d9-d378-4488-8914-e5060fa89c87.webp",
         alt: "Khu vực chờ thi tại sân sát hạch",
@@ -33,14 +44,10 @@ const milestones = [
     ],
   },
   {
-    year: "2020",
-    title: "Xe đời mới, học cabin",
-    text: "Đổi toàn bộ xe tập lái đời mới, thêm cabin mô phỏng và app ôn lý thuyết để học ở nhà vẫn hiệu quả.",
+    year: "2025",
+    title: "Chi nhánh Gia Thịnh Vũng Liêm",
+    text: "Tiếp tục mở thêm Chi nhánh Gia Thịnh Vũng Liêm, chuyên thi sát hạch GPLX 2 bánh hạng A và A1.",
     images: [
-      {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/11/ea3c3599-dde8-42ba-b7e4-ceb8e1d2e087.webp",
-        alt: "Dàn xe tập lái đời mới của trung tâm Gia Thịnh",
-      },
       {
         src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/10/28470149-6246-4895-b5d8-30f607607fe3.webp",
         alt: "Xe tập lái tại sân tập của Gia Thịnh",
@@ -48,9 +55,9 @@ const milestones = [
     ],
   },
   {
-    year: "2026",
-    title: "Đồng hành đến ngày nhận bằng",
-    text: "8.600+ học viên tốt nghiệp, tỉ lệ đạt ngay lần đầu 96%. Lịch học linh hoạt mỗi ngày, minh bạch học phí.",
+    year: "2026–2027",
+    title: "Sân sát hạch GPLX loại 1",
+    text: "Xây dựng và hoàn thiện sân sát hạch GPLX loại 1 ngay tại trung tâm tỉnh Vĩnh Long, đầy đủ các hạng từ thấp đến cao.",
     images: [
       {
         src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/11/b2f13863-362c-4535-b55f-a149ac6421ce.webp",
@@ -72,7 +79,8 @@ export function AboutTimeline() {
           Về Gia Thịnh
         </p>
         <h2 className="text-3xl font-extrabold tracking-tight text-balance text-navy sm:text-4xl">
-          Từ một sân tập nhỏ đến nơi học viên gửi trọn niềm tin
+          Từ một sân tập ô tô nhỏ đến nơi học viên gửi trọn niềm tin từ các hạng
+          bằng 2 bánh, 4 bánh và nâng hạng GPLX
         </h2>
         <p className="mt-5 leading-7 text-muted-foreground">
           Không học mẹo đối phó kỳ thi. Gia Thịnh dạy hiểu luật, lái an toàn và
@@ -91,7 +99,7 @@ export function AboutTimeline() {
             const left = index % 2 === 0
             return (
               <li
-                key={item.year}
+                key={`${item.year}-${item.title}`}
                 className="relative md:grid md:grid-cols-2 md:gap-16 md:pb-14 md:last:pb-0"
               >
                 {/* Chấm mốc */}
@@ -150,9 +158,7 @@ export function AboutTimeline() {
                   </p>
                   <TimelineGallery
                     images={item.images}
-                    className={`mt-5 md:hidden ${
-                      left ? "md:ml-auto" : ""
-                    }`}
+                    className={`mt-5 md:hidden ${left ? "md:ml-auto" : ""}`}
                   />
                 </ScrollReveal>
 
@@ -164,10 +170,7 @@ export function AboutTimeline() {
                   }`}
                   delay={0.12}
                 >
-                  <TimelineGallery
-                    images={item.images}
-                    zoom
-                  />
+                  <TimelineGallery images={item.images} zoom />
                 </ScrollReveal>
               </li>
             )

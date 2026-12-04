@@ -34,21 +34,12 @@ export const seedBranches: SeedBranch[] = [
     order: 3,
   },
   {
-    name: 'Phú Quới',
-    slug: 'phu-quoi',
-    officeName: 'VP4 — Phú Quới',
-    address: 'Ấp Long Hòa, xã Phú Quới, T. Vĩnh Long',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Long+Ho%C3%A0+Ph%C3%BA+Qu%E1%BB%9Bi+V%C4%A9nh+Long',
-    openingHours: '8:00–17:00 · T2–T6',
-    order: 4,
-  },
-  {
     name: 'Vũng Liêm',
     slug: 'vung-liem',
     officeName: 'VP Vũng Liêm',
     address: 'TT GDTX Vũng Liêm, QL 53, xã Trung Thành, T. Vĩnh Long',
     openingHours: '7:30–17:30 · T2–T7',
-    order: 5,
+    order: 4,
   },
 ];
 
@@ -91,7 +82,7 @@ export const seedSettings: Required<SettingsValues> = {
   registerNotes: [
     'Học phí công khai giá gốc — nên đến trực tiếp văn phòng Gia Thịnh để đăng ký.',
     'Đã có GPLX trước đây phải trình báo cho nhân viên tư vấn khi đăng ký.',
-    'Đăng ký xong nhớ lấy biên lai và liên hệ Gia Thịnh để vào nhóm Zalo nhận lịch ôn, thi.',
+    'Đăng ký xong liên hệ Gia Thịnh để lấy biên lai.',
     'Có hỗ trợ ôn kèm luật 1:1 (phí riêng) nếu có nhu cầu.',
   ],
   consultationContactTimes: [
