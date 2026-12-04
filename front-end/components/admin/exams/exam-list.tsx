@@ -11,7 +11,7 @@ import { ExamFormSheet } from "@/components/admin/exams/exam-form-sheet"
 import { FilterBar, FilterSelect } from "@/components/admin/filter-bar"
 import { Pagination } from "@/components/admin/pagination"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { DatePicker } from "@/components/ui/date-picker"
 import { formatDate } from "@/lib/admin/datetime"
 import {
   EXAM_STATUS_LABELS,
@@ -49,13 +49,12 @@ function DateFilter({
   onChange: (value: string) => void
 }) {
   return (
-    <Input
-      type="date"
+    <DatePicker
       aria-label={label}
-      title={label}
       value={value}
-      onChange={(event) => onChange(event.target.value)}
-      className="h-9 bg-background text-[13px] sm:w-40"
+      onChange={onChange}
+      className="sm:w-40"
+      inputClassName="h-9 bg-background text-[13px]"
     />
   )
 }

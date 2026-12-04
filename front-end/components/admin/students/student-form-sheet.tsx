@@ -6,6 +6,7 @@ import { toast } from "sonner"
 
 import { EntitySheet } from "@/components/admin/entity-sheet"
 import { FormField } from "@/components/admin/form-field"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -335,10 +336,9 @@ export function StudentFormSheet({
         />
       </FormField>
       <FormField id="student-dob" label="Ngày sinh" error={errors.dob}>
-        <Input
-          type="date"
+        <DatePicker
           value={values.dob}
-          onChange={(event) => update("dob", event.target.value)}
+          onChange={(value) => update("dob", value)}
         />
       </FormField>
       <FormField id="student-id-number" label="CCCD" error={errors.idNumber}>
@@ -392,10 +392,9 @@ export function StudentFormSheet({
         label="Ngày nhập học"
         error={errors.enrolledAt}
       >
-        <Input
-          type="date"
+        <DatePicker
           value={values.enrolledAt}
-          onChange={(event) => update("enrolledAt", event.target.value)}
+          onChange={(value) => update("enrolledAt", value)}
         />
       </FormField>
       <FormField id="student-note" label="Ghi chú" error={errors.note}>

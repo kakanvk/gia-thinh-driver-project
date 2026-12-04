@@ -7,6 +7,7 @@ import { toast } from "sonner"
 
 import { EntitySheet } from "@/components/admin/entity-sheet"
 import { FormField } from "@/components/admin/form-field"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -225,10 +226,9 @@ export function LeadConvertSheet({
         />
       </FormField>
       <FormField id="convert-dob" label="Ngày sinh" error={errors.dob}>
-        <Input
-          type="date"
+        <DatePicker
           value={values.dob}
-          onChange={(event) => update("dob", event.target.value)}
+          onChange={(value) => update("dob", value)}
         />
       </FormField>
       <FormField id="convert-id-number" label="CCCD" error={errors.idNumber}>
@@ -251,10 +251,9 @@ export function LeadConvertSheet({
         label="Ngày nhập học"
         error={errors.enrolledAt}
       >
-        <Input
-          type="date"
+        <DatePicker
           value={values.enrolledAt}
-          onChange={(event) => update("enrolledAt", event.target.value)}
+          onChange={(value) => update("enrolledAt", value)}
         />
       </FormField>
       <FormField id="convert-note" label="Ghi chú" error={errors.note}>

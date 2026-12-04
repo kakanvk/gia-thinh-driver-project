@@ -24,6 +24,7 @@ import { MediaPicker } from "@/components/admin/media/media-picker"
 import { useAuth } from "@/components/admin/auth-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { DateTimePicker } from "@/components/ui/date-time-picker"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -468,10 +469,9 @@ function PostForm({ post }: { post: AdminPost | null }) {
                 label="Hẹn giờ xuất bản"
                 error={errors.publishedAt}
               >
-                <Input
-                  type="datetime-local"
+                <DateTimePicker
                   value={scheduleAt}
-                  onChange={(event) => setScheduleAt(event.target.value)}
+                  onChange={(value) => setScheduleAt(value)}
                 />
               </FormField>
             )}

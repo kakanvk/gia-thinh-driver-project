@@ -1,6 +1,5 @@
 import { BaseTextAlignPlugin } from "@platejs/basic-styles"
 import { BaseCaptionPlugin } from "@platejs/caption"
-import { BaseLinkPlugin } from "@platejs/link"
 import { BaseListPlugin, isOrderedList } from "@platejs/list"
 import { BaseImagePlugin } from "@platejs/media"
 import { KEYS, type RenderStaticNodeWrapper, type TListElement, type Value } from "platejs"
@@ -8,8 +7,12 @@ import { createStaticEditor, PlateStatic, type SlateRenderElementProps } from "p
 
 import { BaseBasicBlocksKit } from "@/components/editor/plugins/basic-blocks-base-kit"
 import { BaseBasicMarksKit } from "@/components/editor/plugins/basic-marks-base-kit"
+import { BaseFontKit } from "@/components/editor/plugins/font-base-kit"
+import { BaseIndentKit } from "@/components/editor/plugins/indent-base-kit"
+import { BaseLineHeightKit } from "@/components/editor/plugins/line-height-base-kit"
+import { BaseLinkKit } from "@/components/editor/plugins/link-base-kit"
+import { BaseTableKit } from "@/components/editor/plugins/table-base-kit"
 import { ImageElementStatic } from "@/components/ui/image-node-static"
-import { LinkElementStatic } from "@/components/ui/link-node-static"
 
 // BlockListStatic dùng chung chỉ bọc danh sách có số; bài viết cần cả danh sách chấm (disc, circle…)
 function PostList(props: SlateRenderElementProps) {
@@ -35,6 +38,7 @@ const PostListStatic: RenderStaticNodeWrapper = (props) => {
 const plugins = [
   ...BaseBasicBlocksKit,
   ...BaseBasicMarksKit,
+  ...BaseIndentKit,
   BaseTextAlignPlugin.configure({
     inject: { nodeProps: { defaultNodeValue: "start", nodeKey: "align" }, targetPlugins: [...KEYS.heading, KEYS.p, KEYS.img] },
   }),
@@ -42,7 +46,10 @@ const plugins = [
     inject: { targetPlugins: [...KEYS.heading, KEYS.p, KEYS.blockquote] },
     render: { belowNodes: PostListStatic },
   }),
-  BaseLinkPlugin.withComponent(LinkElementStatic),
+  ...BaseLinkKit,
+  ...BaseTableKit,
+  ...BaseFontKit,
+  ...BaseLineHeightKit,
   BaseImagePlugin.withComponent(ImageElementStatic),
   BaseCaptionPlugin.configure({ options: { query: { allow: [KEYS.img] } } }),
 ]

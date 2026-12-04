@@ -14,6 +14,7 @@ import {
 } from "@/components/admin/appointments/lead-picker"
 import { EntitySheet } from "@/components/admin/entity-sheet"
 import { FormField } from "@/components/admin/form-field"
+import { DateTimePicker } from "@/components/ui/date-time-picker"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -360,10 +361,9 @@ export function AppointmentFormSheet({
         required
         error={errors.startAt}
       >
-        <Input
-          type="datetime-local"
+        <DateTimePicker
           value={values.startAt}
-          onChange={(event) => update("startAt", event.target.value)}
+          onChange={(value) => update("startAt", value)}
         />
       </FormField>
       <FormField

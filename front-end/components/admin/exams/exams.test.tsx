@@ -204,8 +204,8 @@ describe("ExamList", () => {
       limit: "20",
       sort: "-date",
     })
-    expect(screen.getByLabelText("Từ ngày")).toHaveValue("2026-11-01")
-    expect(screen.getByLabelText("Đến ngày")).toHaveValue("2026-11-30")
+    expect(screen.getByLabelText("Từ ngày")).toHaveValue("01/11/2026")
+    expect(screen.getByLabelText("Đến ngày")).toHaveValue("30/11/2026")
 
     const first = screen.getByText("SH-2611-01").closest("tr")!
     expect(within(first).getByText("Sát hạch")).toBeInTheDocument()
@@ -673,7 +673,7 @@ describe("ExamDetail", () => {
     await userEvent.click(await screen.findByRole("button", { name: /Sửa/ }))
     const dialog = await screen.findByRole("dialog")
     expect(within(dialog).getByLabelText(/Mã ca thi/)).toHaveValue("SH-2611-01")
-    expect(within(dialog).getByLabelText(/Ngày thi/)).toHaveValue("2026-11-02")
+    expect(within(dialog).getByLabelText(/Ngày thi/)).toHaveValue("02/11/2026")
     expect(
       within(dialog).queryByRole("combobox", { name: /Gói học/ })
     ).not.toBeInTheDocument()

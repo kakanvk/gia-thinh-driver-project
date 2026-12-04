@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useMemo, useRef, useState } from "react"
+import { useCallback, useRef, useState } from "react"
 import {
   Building2,
   Compass,
@@ -15,8 +15,8 @@ import {
 } from "lucide-react"
 
 import type { SanTapGroupKey, SanTapVisibility } from "./groups"
-import { sanTapAreas, type SanTapArea } from "./labels"
-import { SanTapCanvas, type LabelScreen, type SanTapHandle } from "./scene-canvas"
+import { sanTapAreas, sanTapLabels, type SanTapArea } from "./labels"
+import { SanTapCanvas, type SanTapHandle } from "./scene-canvas"
 import { cn } from "@/lib/utils"
 
 const MAPS_URL = "https://maps.app.goo.gl/YnhavYPxurxH3qbw6"
@@ -37,7 +37,7 @@ const stats = [
 export function SanTapExperience() {
   const canvasRef = useRef<SanTapHandle>(null)
   const [activeArea, setActiveArea] = useState("toan-canh")
-  const [labels, setLabels] = useState<LabelScreen[]>([])
+  const labelElements = useRef(new Map<string, HTMLElement>())
   const [showLabels, setShowLabels] = useState(true)
   const [visibility, setVisibility] = useState<SanTapVisibility>(initialVisibility)
   const showBuildings = visibility.buildings !== false
@@ -52,38 +52,32 @@ export function SanTapExperience() {
     canvasRef.current?.focus(area)
   }, [])
 
-  const onLabels = useCallback((next: LabelScreen[]) => {
-    setLabels(next)
-  }, [])
-
-  const visibleLabels = useMemo(
-    () =>
-      showLabels
-        ? labels.filter((label) => label.visible)
-        : [],
-    [labels, showLabels]
-  )
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#dcebf8]">
       <SanTapCanvas
         ref={canvasRef}
-        onLabels={onLabels}
+        labelElements={labelElements}
         visibility={visibility}
       />
 
       {/* Nhãn gắn trên mô hình */}
       <div className="pointer-events-none absolute inset-0">
-        {visibleLabels.map((label) => (
+        {(showLabels ? sanTapLabels : []).map((label) => (
           <button
             key={label.id}
+            ref={(element) => {
+              if (element) labelElements.current.set(label.id, element)
+              else labelElements.current.delete(label.id)
+            }}
             type="button"
             onClick={() => {
               const area = sanTapAreas.find((item) => item.id === label.areaId)
               if (area) focusArea(area)
             }}
-            style={{ left: label.x, top: label.y }}
-            className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/80 bg-white/90 px-3 py-1 text-xs font-bold whitespace-nowrap text-navy shadow-md shadow-navy/10 backdrop-blur transition-colors hover:border-primary/40 hover:text-primary"
+            // Vị trí do canvas ghi thẳng vào transform mỗi khung hình.
+            style={{ visibility: "hidden" }}
+            className="pointer-events-auto absolute top-0 left-0 rounded-full border border-white/80 bg-white/95 px-3 py-1 text-xs font-bold whitespace-nowrap text-navy shadow-md shadow-navy/10 transition-colors will-change-transform hover:border-primary/40 hover:text-primary"
           >
             {label.text}
           </button>

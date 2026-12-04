@@ -10,6 +10,7 @@ import { ConfirmDialog } from "@/components/admin/confirm-dialog"
 import { EntitySheet } from "@/components/admin/entity-sheet"
 import { FormField } from "@/components/admin/form-field"
 import { Button } from "@/components/ui/button"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -515,12 +516,9 @@ export function VehicleSheet({
                 label="BD gần nhất"
                 error={errors.lastServiceAt}
               >
-                <Input
-                  type="date"
+                <DatePicker
                   value={values.lastServiceAt}
-                  onChange={(event) =>
-                    update("lastServiceAt", event.target.value)
-                  }
+                  onChange={(value) => update("lastServiceAt", value)}
                 />
               </FormField>
               <FormField
@@ -528,12 +526,9 @@ export function VehicleSheet({
                 label="BD kế tiếp"
                 error={errors.nextServiceAt}
               >
-                <Input
-                  type="date"
+                <DatePicker
                   value={values.nextServiceAt}
-                  onChange={(event) =>
-                    update("nextServiceAt", event.target.value)
-                  }
+                  onChange={(value) => update("nextServiceAt", value)}
                 />
               </FormField>
             </div>
@@ -542,12 +537,9 @@ export function VehicleSheet({
               label="Hạn đăng kiểm"
               error={errors.registrationExpiresAt}
             >
-              <Input
-                type="date"
+              <DatePicker
                 value={values.registrationExpiresAt}
-                onChange={(event) =>
-                  update("registrationExpiresAt", event.target.value)
-                }
+                onChange={(value) => update("registrationExpiresAt", value)}
               />
             </FormField>
             <SelectField

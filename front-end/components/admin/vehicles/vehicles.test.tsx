@@ -402,7 +402,7 @@ describe("VehicleList", () => {
     const dialog = await openRow("64A-123.45")
 
     expect(within(dialog).getByLabelText(/BD gần nhất/)).toHaveValue(
-      "2026-09-12"
+      "12/09/2026"
     )
     const odometer = within(dialog).getByLabelText(/^Số km/)
     await userEvent.clear(odometer)
