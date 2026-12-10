@@ -22,7 +22,10 @@ export const seedCourses: SeedCourse[] = [
     duration: 'Lý thuyết 2 ngày',
     defaultPrice: 620_000,
     priceNote: 'Đã gồm hồ sơ, lý thuyết 2 ngày tập trung, lệ phí thi và cấp bằng',
-    image: { url: '/vehicles/wave.png', alt: 'Xe Wave thi sát hạch hạng A1' },
+    image: {
+      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/030d4e8e-e4f0-4149-acac-37684cd15bad.webp',
+      alt: 'Xe Honda Wave thi sát hạch hạng A1 tại sân Gia Thịnh',
+    },
     order: 1,
   },
   {
@@ -33,7 +36,10 @@ export const seedCourses: SeedCourse[] = [
     duration: 'Lý thuyết 2 ngày',
     defaultPrice: 1_750_000,
     priceNote: 'Đã gồm hồ sơ, lý thuyết 2 ngày tập trung, lệ phí thi và cấp bằng',
-    image: { url: '/vehicles/scooter-a.png', alt: 'Xe tay ga thi sát hạch hạng A' },
+    image: {
+      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/fb20079f-97be-4eaa-aa21-cba8f245fe13.webp',
+      alt: 'Xe tay ga Vespa thi sát hạch hạng A tại sân Gia Thịnh',
+    },
     order: 2,
   },
   {
@@ -44,7 +50,10 @@ export const seedCourses: SeedCourse[] = [
     duration: '3–4 tuần',
     defaultPrice: 16_500_000,
     priceNote: 'Đã gồm xăng DAT, xe giờ đêm/xe tự động, giáo viên đến lúc thi',
-    image: { url: '/vehicles/car-b.png', alt: 'Xe tập lái hạng B' },
+    image: {
+      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/03b6659b-47d5-4ecb-9c04-ddd9694ff715.webp',
+      alt: 'Xe Toyota Vios sát hạch hạng B tại sân Gia Thịnh',
+    },
     order: 3,
   },
   {
@@ -55,7 +64,10 @@ export const seedCourses: SeedCourse[] = [
     duration: '4–5 tuần',
     defaultPrice: 18_900_000,
     priceNote: 'Đã gồm xăng dầu DAT, xe giờ đêm/xe tự động, giáo viên đến lúc thi',
-    image: { url: '/vehicles/truck-c1.png', alt: 'Xe tập lái hạng C1' },
+    image: {
+      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/7bbf1980-4a5e-4c65-a1c9-389a67c3e4e9.webp',
+      alt: 'Xe tải Isuzu sát hạch hạng C1 tại sân Gia Thịnh',
+    },
     order: 4,
   },
 ];
