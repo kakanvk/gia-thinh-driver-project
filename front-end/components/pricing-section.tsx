@@ -80,7 +80,7 @@ function CourseCard({ course, branch }: { course: PricingCourse; branch: BranchP
             height={352}
             loading="lazy"
             unoptimized
-            className="order-1 mx-auto w-32 sm:order-2 sm:mx-0 sm:w-44 sm:shrink-0"
+            className="order-1 mx-auto aspect-square w-[8.8rem] object-contain sm:order-2 sm:mx-0 sm:w-[12.1rem] sm:shrink-0"
           />
         ) : null}
       </div>
