@@ -23,7 +23,7 @@ export const seedCourses: SeedCourse[] = [
     defaultPrice: 620_000,
     priceNote: 'Đã gồm hồ sơ, lý thuyết 2 ngày tập trung, lệ phí thi và cấp bằng',
     image: {
-      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/030d4e8e-e4f0-4149-acac-37684cd15bad.webp',
+      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/aed40019-1f49-45b1-9227-0333acc9f153.webp',
       alt: 'Xe Honda Wave thi sát hạch hạng A1 tại sân Gia Thịnh',
     },
     order: 1,
@@ -37,7 +37,7 @@ export const seedCourses: SeedCourse[] = [
     defaultPrice: 1_750_000,
     priceNote: 'Đã gồm hồ sơ, lý thuyết 2 ngày tập trung, lệ phí thi và cấp bằng',
     image: {
-      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/fb20079f-97be-4eaa-aa21-cba8f245fe13.webp',
+      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/bd75b3ea-b708-44ff-827b-fb168ab834e5.webp',
       alt: 'Xe tay ga Vespa thi sát hạch hạng A tại sân Gia Thịnh',
     },
     order: 2,
@@ -51,7 +51,7 @@ export const seedCourses: SeedCourse[] = [
     defaultPrice: 16_500_000,
     priceNote: 'Đã gồm xăng DAT, xe giờ đêm/xe tự động, giáo viên đến lúc thi',
     image: {
-      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/03b6659b-47d5-4ecb-9c04-ddd9694ff715.webp',
+      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/b810a058-a3de-4bbd-8910-e6181f3d2789.webp',
       alt: 'Xe Toyota Vios sát hạch hạng B tại sân Gia Thịnh',
     },
     order: 3,
@@ -65,7 +65,7 @@ export const seedCourses: SeedCourse[] = [
     defaultPrice: 18_900_000,
     priceNote: 'Đã gồm xăng dầu DAT, xe giờ đêm/xe tự động, giáo viên đến lúc thi',
     image: {
-      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/7bbf1980-4a5e-4c65-a1c9-389a67c3e4e9.webp',
+      url: 'https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/ebfa9506-4070-4c44-87d8-61c216e3a23d.webp',
       alt: 'Xe tải Isuzu sát hạch hạng C1 tại sân Gia Thịnh',
     },
     order: 4,
