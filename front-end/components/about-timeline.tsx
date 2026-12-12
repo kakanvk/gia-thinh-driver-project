@@ -8,12 +8,16 @@ const milestones = [
     text: "Sân tập còn nhỏ, số lượng giáo viên và học viên còn hạn chế.",
     images: [
       {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/5a281b1c-3599-4a7f-88e5-49ae874ebe91.webp",
+        alt: "Đội ngũ giáo viên và xe tập lái Gia Thịnh",
+      },
+      {
         src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/2482f87f-c428-4577-9d3a-a2e5a11f64cd.webp",
         alt: "Dàn xe tập lái ô tô tại sân tập",
       },
       {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/5a281b1c-3599-4a7f-88e5-49ae874ebe91.webp",
-        alt: "Đội ngũ giáo viên và xe tập lái Gia Thịnh",
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/5cb0789d-1dd4-4a97-98ae-a10bd3cb464a.webp",
+        alt: "Nơi tiếp nhận hồ sơ học lái xe ô tô",
       },
     ],
   },
@@ -23,20 +27,16 @@ const milestones = [
     text: "Đội ngũ giáo viên ngày càng đông và chất lượng, số lượng học viên tăng lên, xe tập lái đời mới hơn.",
     images: [
       {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/f4881a96-b531-49f5-9d7a-9e034d11184b.webp",
-        alt: "Xe tập lái ô tô đời mới tại nhà xe",
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/42803fcf-2bfe-462a-869e-a8b492f8bc1c.webp",
+        alt: "Đội xe tải và xe con tập lái của trung tâm",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/191edc62-6b39-4af2-af65-edc8c3986b60.webp",
+        alt: "Dàn xe tải tập lái",
       },
       {
         src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/c3826493-3d0d-485a-a9aa-f1b0dfd08288.webp",
         alt: "Bãi xe tập lái ô tô đời mới",
-      },
-      {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/45a12547-9799-4dc9-a542-098d37289c81.webp",
-        alt: "Lớp học lý thuyết đông học viên",
-      },
-      {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/42803fcf-2bfe-462a-869e-a8b492f8bc1c.webp",
-        alt: "Đội xe tải và xe con tập lái của trung tâm",
       },
     ],
   },
@@ -46,20 +46,24 @@ const milestones = [
     text: "Mở sân thi sát hạch 2 bánh hạng A1, A đầu tiên tại TP. Vĩnh Long, đáp ứng nhu cầu lớn và cấp thiết của người dân.",
     images: [
       {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/8644e1f1-72cc-4450-80d5-d29d4fcfaf69.webp",
-        alt: "Thí sinh thi sát hạch xe máy",
-      },
-      {
         src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/c3c25a7b-c399-4cb8-a4e9-f9f8f02f786e.webp",
         alt: "Sân sát hạch xe máy hạng A1",
       },
       {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/ddea663e-c760-4452-9242-4fddc93a1595.webp",
-        alt: "Khu vực chờ thi của thí sinh",
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/72362158-7d80-4ccf-85e1-280285f19dd5.webp",
+        alt: "Sân sát hạch hạng A1 nhìn từ trên cao",
       },
       {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/ae51c90d-65ee-434e-8a95-f9179d8a4c36.webp",
-        alt: "Thí sinh làm thủ tục dự thi sát hạch",
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/45a12547-9799-4dc9-a542-098d37289c81.webp",
+        alt: "Lớp học lý thuyết đông học viên",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/4b860acd-ff83-4199-851f-347bdbfec204.webp",
+        alt: "Sân sát hạch xe 2 bánh",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/ddea663e-c760-4452-9242-4fddc93a1595.webp",
+        alt: "Khu vực chờ thi của thí sinh",
       },
     ],
   },
@@ -69,12 +73,28 @@ const milestones = [
     text: "Tiếp tục mở thêm Chi nhánh Gia Thịnh Vũng Liêm, chuyên thi sát hạch GPLX 2 bánh hạng A và A1.",
     images: [
       {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/8490743b-22d6-4498-b90a-aba14e7fbd22.webp",
-        alt: "Chi nhánh Gia Thịnh Vũng Liêm và sân tập hạng A1",
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/8644e1f1-72cc-4450-80d5-d29d4fcfaf69.webp",
+        alt: "Thí sinh thi sát hạch xe máy tại chi nhánh Vũng Liêm",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/d073dbef-6afe-4641-b887-2cde9fad41ac.webp",
+        alt: "Sân sát hạch A1 chi nhánh Vũng Liêm nhìn từ trên cao",
       },
       {
         src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/bb1ffe7a-2d96-42b5-b4ae-16104a22c578.webp",
         alt: "Học viên ôn lý thuyết tại hội trường chi nhánh Vũng Liêm",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/8490743b-22d6-4498-b90a-aba14e7fbd22.webp",
+        alt: "Chi nhánh Gia Thịnh Vũng Liêm và sân tập hạng A1",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/ae51c90d-65ee-434e-8a95-f9179d8a4c36.webp",
+        alt: "Thí sinh làm thủ tục dự thi sát hạch tại Vũng Liêm",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/64b16d00-b6e5-4dc1-a880-e1dcaaf9a060.webp",
+        alt: "Thí sinh chờ đến lượt thi sát hạch tại Vũng Liêm",
       },
     ],
   },
@@ -84,12 +104,24 @@ const milestones = [
     text: "Xây dựng và hoàn thiện sân sát hạch GPLX loại 1 ngay tại trung tâm tỉnh Vĩnh Long, đầy đủ các hạng từ thấp đến cao.",
     images: [
       {
-        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/e6e4e483-c57e-474c-b396-3f17da10628e.webp",
-        alt: "Toàn cảnh sân tập và bãi xe nhìn từ trên cao",
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/1b987729-e49f-4599-98d1-7d333fd04727.webp",
+        alt: "Bãi xe tập lái của trung tâm",
       },
       {
         src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/376029af-5c74-45a5-9e82-3bccead0ea1c.webp",
         alt: "Toàn cảnh sân tập nhìn từ trên cao",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/e6e4e483-c57e-474c-b396-3f17da10628e.webp",
+        alt: "Toàn cảnh sân tập và bãi xe nhìn từ trên cao",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/4a824b9b-72cd-4d45-9746-ef125c9d8f8b.webp",
+        alt: "Văn phòng tiếp nhận hồ sơ Trung tâm đào tạo và sát hạch lái xe Gia Thịnh",
+      },
+      {
+        src: "https://storage.googleapis.com/gia-thinh-media-storage-dev/2026/12/f4881a96-b531-49f5-9d7a-9e034d11184b.webp",
+        alt: "Xe tập lái ô tô đời mới tại nhà xe",
       },
     ],
   },
