@@ -49,29 +49,41 @@ export function TimelineGallery({
   return (
     <>
       <div className={cn("group grid grid-cols-2 gap-2", className)}>
-        {images.map((image, i) => (
-          <button
-            key={image.src}
-            type="button"
-            onClick={() => setIndex(i)}
-            aria-label={`Xem ảnh: ${image.alt}`}
-            className="relative block aspect-[4/3] cursor-zoom-in overflow-hidden rounded-md border border-border"
-          >
-            <Image
-              src={image.src}
-              alt={i === 0 ? image.alt : ""}
-              aria-hidden={i === 0 ? undefined : true}
-              fill
-              unoptimized
-              sizes="(max-width: 768px) 50vw, 280px"
-              loading="lazy"
+        {images.map((image, i) => {
+          // Số ảnh lẻ: ảnh cuối kéo hết hàng và phóng to theo, vẫn giữ tỉ lệ 4:3.
+          const fullRow = images.length % 2 === 1 && i === images.length - 1
+          return (
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Xem ảnh: ${image.alt}`}
               className={cn(
-                "object-cover",
-                zoom && "transition-transform duration-500 group-hover:scale-[1.03]"
+                "relative block aspect-[4/3] cursor-zoom-in overflow-hidden rounded-md border border-border",
+                fullRow && "col-span-2"
               )}
-            />
-          </button>
-        ))}
+            >
+              <Image
+                src={image.src}
+                alt={i === 0 ? image.alt : ""}
+                aria-hidden={i === 0 ? undefined : true}
+                fill
+                unoptimized
+                sizes={
+                  fullRow
+                    ? "(max-width: 768px) 100vw, 560px"
+                    : "(max-width: 768px) 50vw, 280px"
+                }
+                loading="lazy"
+                className={cn(
+                  "object-cover",
+                  zoom &&
+                    "transition-transform duration-500 group-hover:scale-[1.03]"
+                )}
+              />
+            </button>
+          )
+        })}
       </div>
 
       {index !== null ? (
