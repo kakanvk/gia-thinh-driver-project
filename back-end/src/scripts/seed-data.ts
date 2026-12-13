@@ -82,7 +82,6 @@ export const seedSettings: Required<SettingsValues> = {
   registerNotes: [
     'Học phí công khai giá gốc — nên đến trực tiếp văn phòng Gia Thịnh để đăng ký.',
     'Đã có GPLX trước đây phải trình báo cho nhân viên tư vấn khi đăng ký.',
-    'Đăng ký xong liên hệ Gia Thịnh để lấy biên lai.',
     'Có hỗ trợ ôn kèm luật 1:1 (phí riêng) nếu có nhu cầu.',
   ],
   consultationContactTimes: [
