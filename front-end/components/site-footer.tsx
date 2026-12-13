@@ -65,8 +65,11 @@ export async function SiteFooter() {
             >
               {contact.hotline} (Zalo)
             </a>
-            <p>Thứ 2 – Thứ 7: 07:00 – 21:00</p>
-            <p>Chủ nhật: 08:00 – 17:00</p>
+            <p>
+              Thứ 2 – Chủ nhật:
+              <br />
+              07:30 – 11:30 · 13:30 – 17:00
+            </p>
             <p>Nhận hồ sơ tất cả các ngày</p>
           </div>
         </div>
